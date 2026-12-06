@@ -1,1 +1,24 @@
 test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+T-01,AC-01,language,Open home and click RU,All [data-i18n] texts Russian; html lang=ru; RU aria-pressed=true,"Russian text, html lang=ru, 0 untranslated keys",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-02,AC-02,language,Open home and click KK,All texts Kazakh; html lang=kk,"Kazakh text, html lang=kk, 0 untranslated keys",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-03,AC-03,language,Click RU then EN,All texts English; html lang=en,"English text, html lang=en, 0 untranslated keys",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-04,AC-04,language,Click KK and reload the page,Page opens in Kazakh,html lang=kk after reload,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-05,AC-05,navigation,Click Education in the menu,"Page scrolls to education with KBTU, major and lyceum","Education in viewport, hash #education",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-06,AC-06,responsive,Open at 375x812 in kk/ru/en and scroll to the bottom,No horizontal scroll; language buttons visible,"Overflow 0 px in all languages, buttons visible",PASS,2026-12-06,docs/evidence/local-run-4/t06-mobile-kk.png,
+T-07,AC-07,links,Check email link in contact,mailto:k_tukubayev@kbtu.kz,mailto:k_tukubayev@kbtu.kz,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-08,AC-08,links,Check GitHub link in contact,"https GitHub profile, new tab, rel noopener","https://github.com/tulki, target _blank, rel noopener noreferrer",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-09,AC-09,content,Read the projects section,Each project has title and description; only https links,"4 complete cards, 1 https link",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-10,AC-10,privacy,Read privacy section in kk/ru/en,Mentions cookies and localStorage in every language,Present in all 3 languages,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-11,AC-11,accessibility,Load page and press Tab once,Visible Skip to content link gets focus,"skip-link focused, visible at top 8 px",PASS,2026-12-06,docs/evidence/local-run-4/t11-skip-link.png,
+T-12,AC-12,accessibility,Check all images,Every image has non-empty alt,"1 image, 0 without alt",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-13,,security,Scan href/src in DOM and HTML source,No http:// references,None found,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-14,,metadata,"Check meta charset, viewport, title","utf-8, width=device-width, meaningful title",All present,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-15,,structure,Check data-section markers,All 8 sections present,All 8 present,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-16,,links,"Request every local link and asset, resolve every anchor",No broken links or missing files,"18 checked, 0 broken",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-17,,error handling,Listen to console and page errors during the run,No JavaScript errors or CSP violations,No errors,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,
+T-18,,security,Check Content-Security-Policy,CSP present (NFR-04),CSP meta present,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,"Failed in local-run-1 (no CSP); fixed in commit f5749b3, PASS since local-run-2"
+T-19,AC-04,language,"Open ?lang=ru, click KK, reload",Page stays in Kazakh,"html lang=kk, URL updated to ?lang=kk",PASS,2026-12-06,docs/evidence/local-run-4/output.txt,Added after review finding F-03; fixed in 94ed429
+T-20,,navigation,Check header links against data-section list,Every section reachable from the header (FR-11),All 8 linked,PASS,2026-12-06,docs/evidence/local-run-4/output.txt,Added after review finding F-04; fixed in 94ed429
+T-21,,deployed,Run the same checks as JavaScript in the live HTTPS page in Chrome; open http:// URL,"HTTPS 200, http redirects, headers, assets 200, 3 languages, UTF-8 Kazakh","All PASS, CSP and nosniff headers present, http redirected to https",PASS,2026-12-06,docs/evidence/deployed/deployed-check.md,
+T-22,,maintainability,Run node tests/check_i18n.js and a negative copy with a removed kk key,"PASS for real files, FAIL with exit 1 for broken copy","PASS; broken copy reported 2 errors, exit 1",PASS,2026-12-06,docs/evidence/local-run-3/output.txt,
+T-23,AC-04,manual,"Another person opens the live site on his phone: switches KK/RU/EN, scrolls, uses menu, taps email and GitHub, chooses KK and reopens the site","All works on a real phone, language is kept after reopening","Friend: everything works without problems, all buttons work, language does not change after reopening",PASS,2026-12-06,docs/04_testing.md#manual-user-testing,
