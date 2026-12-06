@@ -41,7 +41,7 @@ A static one-page personal website with eight sections: intro, education, subjec
 - No authentication and no private area (has_auth is false).
 - No contact form and no backend, so no stored user data.
 - No personal photos, phone number, home address, grades, ENT score or documents.
-- No analytics, cookies or external fonts and scripts.
+- No analytics, own cookies or external fonts and scripts (the host adds one security cookie, see 06_deployment.md).
 
 ## Backlog and iterations
 

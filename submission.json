@@ -14,9 +14,9 @@
   ],
   "has_auth": false,
   "known_limitations": [
-    "The Kazakh text was translated with AI; I do not speak Kazakh well, so it was checked by the AI review and a Kazakh-speaking person only where stated in docs/04_testing.md.",
+    "The Kazakh text was translated with AI and corrected after the AI review; no Kazakh speaker has checked it yet.",
     "Without JavaScript only the English fallback text is shown.",
-    "InfinityFree free hosting may show a short browser check page on the first visit and has no custom SSL for free subdomains (a shared system-wide certificate is used).",
-    "Course list shows current Fall 2026 courses only."
+    "InfinityFree free hosting runs a browser security check on the first visit (adds a __test cookie and sometimes ?i=1 to the URL) and uses a shared system-wide SSL certificate.",
+    "The course list shows current Fall 2026 courses and needs updating every semester."
   ]
 }

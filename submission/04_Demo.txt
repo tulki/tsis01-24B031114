@@ -1,4 +1,8 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
+URL: https://24b031114.infinityfreeapp.com/
+Commit: v1.0 (full 40-character SHA of the v1.0 tag is given in the submission form; git rev-parse v1.0)
+Test credentials: not required (the site has no login)
 Known limitations:
+- The Kazakh text was translated with AI and corrected after the AI review; no Kazakh speaker has checked it yet.
+- Without JavaScript only the English fallback text is shown.
+- InfinityFree free hosting runs a browser security check on the first visit (adds a __test cookie and sometimes ?i=1 to the URL) and uses a shared system-wide SSL certificate.
+- The course list shows current Fall 2026 courses and needs updating every semester.

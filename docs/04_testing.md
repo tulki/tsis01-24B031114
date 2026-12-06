@@ -28,7 +28,13 @@ Browser coverage: Chrome (desktop, headless and my own Chrome on Windows) and th
 - **When:** 2026-12-06, about 19:00-19:05 (UTC+5), on the live site https://24b031114.infinityfreeapp.com/.
 - **Device:** his own phone. He did not report the phone model or browser, so I do not list them.
 - **Task list I sent him:** (1) switch KK / RU / EN and look for text left in another language; (2) scroll to the end: no sideways scrolling, readable without zoom, language buttons visible; (3) use the menu (Plans, Contact) and check the heading is not hidden; (4) tap email and GitHub; (5) choose KK, close the site and open it again; (6) if he knows Kazakh, look for mistakes.
-- **His answer (in Telegram, translated from Russian):** "Everything works, without any problems. All buttons work well. And the language does not change when I come back in."
+- **His answers (in Telegram, translated from Russian), with phone screenshots he sent me:**
+  - "Everything works, without any problems. All buttons work well."
+  - "And the language does not change when I come back in." (point 5)
+  - "The page does not move sideways." (point 2)
+  - "Plans and contacts work." (point 3)
+  - "The email opened." (point 4)
+- **Not checked by him:** the GitHub link (he forgot it); it is covered by automated test T-08.
 - **Defects found:** none.
 - **Not covered:** he did not comment on the Kazakh text (point 6), so the Kazakh translation was checked only by the AI review (F-05). This is listed as a known limitation.
 

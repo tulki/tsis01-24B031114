@@ -43,7 +43,7 @@ The flow is shown in `diagrams/sequence-language.mmd`.
 
 ## Storage
 
-Only one value is stored: `localStorage["lang"]`. There are no cookies, no database and no forms. Source files are backed up in the GitHub repository.
+Only one value is stored: `localStorage["lang"]`. The site sets no cookies (the InfinityFree security check adds its own `__test` cookie), and there is no database and no form. Source files are backed up in the GitHub repository.
 
 ## Design decisions and trade-offs
 

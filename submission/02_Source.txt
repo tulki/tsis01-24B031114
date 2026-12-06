@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/tulki/tsis01-24B031114
+Vibe platform project: none - the site was generated in a private Claude (claude.ai) chat session that cannot be shared publicly; the exact prompts and complete responses are in ai/exchange-01.md ... ai/exchange-06.md and submission/03_AI_Evidence.pdf
