@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant A as app.js
+    participant D as i18n.js (dictionary)
+    participant S as localStorage
+
+    V->>B: Open https://site/
+    B->>A: DOMContentLoaded
+    A->>S: getItem("lang")
+    S-->>A: "kk" or null
+    A->>A: pick lang (?lang, saved, browser, default en)
+    A->>D: get texts for lang
+    D-->>A: key -> text map
+    A->>B: fill every [data-i18n] element, set html lang, title, meta description
+    V->>B: Click button data-testid="lang-ru"
+    B->>A: click event
+    A->>D: get texts for "ru"
+    D-->>A: key -> text map
+    A->>B: update texts, html lang="ru", aria-pressed on buttons
+    A->>S: setItem("lang", "ru")

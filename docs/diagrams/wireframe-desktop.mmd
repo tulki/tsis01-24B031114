@@ -1,0 +1,23 @@
+%% Low-fidelity desktop wireframe (about 1280 px wide)
+flowchart TB
+    subgraph Header["Sticky header"]
+        direction LR
+        Logo["KT name"] --- Menu["Education | Subjects | Activities | Projects | Plans | Contact"] --- Lang["KK | RU | EN"]
+    end
+    subgraph Hero["Intro (2 columns)"]
+        direction LR
+        Text["Name<br/>one-line role<br/>short introduction"] --- Avatar["avatar SVG"]
+    end
+    subgraph Row1["Education (2 cards side by side)"]
+        direction LR
+        KBTU["KBTU card"] --- Lyc["Lyceum 134 card"]
+    end
+    Sub["Subjects: grid of 3 course cards per row"]
+    Act["Activities: sport and achievements, 2 columns"]
+    Proj["Projects: grid of 2 project cards per row"]
+    Plans["Plans: short text"]
+    subgraph Foot["Contact + Privacy"]
+        direction LR
+        C["Email, GitHub"] --- P["Privacy statement"]
+    end
+    Header --> Hero --> Row1 --> Sub --> Act --> Proj --> Plans --> Foot

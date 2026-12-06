@@ -1,0 +1,16 @@
+%% Low-fidelity mobile wireframe (375 px wide), everything in one column
+flowchart TB
+    subgraph Header["Sticky header"]
+        direction TB
+        Top["KT name ........ KK | RU | EN"]
+        Menu["menu links wrap into 2 rows, scroll to section"]
+    end
+    Hero["Intro: avatar on top, then name and text"]
+    Edu["Education: KBTU card, then Lyceum card"]
+    Sub["Subjects: one card per row"]
+    Act["Activities: one column"]
+    Proj["Projects: one card per row"]
+    Plans["Plans"]
+    Contact["Contact: big tap targets for email and GitHub"]
+    Priv["Privacy statement"]
+    Header --> Hero --> Edu --> Sub --> Act --> Proj --> Plans --> Contact --> Priv

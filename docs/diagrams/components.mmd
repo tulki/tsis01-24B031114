@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph Hosting["InfinityFree (HTTPS, htdocs)"]
+        HT[".htaccess<br/>force HTTPS"]
+        IDX["index.html<br/>semantic sections<br/>data-section, data-i18n keys"]
+        CSS["css/style.css<br/>layout, responsive, focus styles"]
+        I18N["js/i18n.js<br/>kk / ru / en dictionary"]
+        APP["js/app.js<br/>language switcher, reveal animation, year"]
+        IMG["img/avatar.svg<br/>own SVG, favicon"]
+    end
+    Browser(["Visitor browser"])
+    LS[("localStorage<br/>lang only")]
+    Browser -->|GET over HTTPS| HT --> IDX
+    IDX --> CSS
+    IDX --> I18N
+    IDX --> APP
+    IDX --> IMG
+    APP -->|reads texts| I18N
+    APP -->|save / load lang| LS
