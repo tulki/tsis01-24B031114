@@ -1,0 +1,4 @@
+reveal class on html: True
+visible sections: 7 of 7
+lang after click: ru
+console errors (incl. CSP violations): []
