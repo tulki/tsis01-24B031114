@@ -25,6 +25,7 @@ python3 tests/check_site.py https://24b031114.infinityfreeapp.com/
 - Texts live only in `src/js/i18n.js`. Add a key to all three languages at once. In `index.html` use `data-i18n="key"` for text and `data-i18n-attr="attr:key"` for attributes; keep the English text in HTML as the no-JS fallback.
 - Keep these markers: `data-testid="lang-kk|lang-ru|lang-en"` on the language buttons, `data-section` on the eight sections, `aria-pressed` on the active language button.
 - No inline scripts, inline styles or `on*=` handlers: the Content-Security-Policy allows only `'self'`.
+- The CSP exists twice on purpose: in the `<meta>` tag of `index.html` and as a header in `.htaccess` (which also adds `frame-ancestors`). Change both together.
 - Only relative links or `https://` links. No third-party assets; if one is ever added, list it in `LICENSES.md`.
 - Never commit passwords, FTP data, tokens, test logins, phone numbers, addresses, grades or documents.
 - Commit messages: imperative, one change per commit.
