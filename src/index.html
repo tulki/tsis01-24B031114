@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tukubayev Kudaibergen - personal website</title>
+  <meta name="description" content="Tukubayev Kudaibergen, student at KBTU: education, courses, projects and plans.">
+  <link rel="icon" href="img/avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#intro"><span class="brand-mark" aria-hidden="true">KT</span><span data-i18n="intro_name">Tukubayev Kudaibergen</span></a>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang_label">
+        <button type="button" data-lang="kk" data-testid="lang-kk" aria-pressed="false">KK</button>
+        <button type="button" data-lang="ru" data-testid="lang-ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="en" data-testid="lang-en" aria-pressed="true">EN</button>
+      </div>
+      <nav class="main-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav_label">
+        <ul>
+          <li><a href="#education" data-i18n="nav_education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav_subjects">Subjects</a></li>
+          <li><a href="#activities" data-i18n="nav_activities">Activities</a></li>
+          <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav_plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="intro" class="intro" data-section="intro">
+      <div class="intro-text">
+        <h1 data-i18n="intro_name">Tukubayev Kudaibergen</h1>
+        <p class="role" data-i18n="intro_role">3rd-year student at KBTU, Computer Systems and Software</p>
+        <p data-i18n="intro_text">I like automation: I write software that makes everyday processes simpler. Here you can read about my studies, projects and plans.</p>
+      </div>
+      <img class="avatar" src="img/avatar.svg" width="160" height="160" alt="Initials KT" data-i18n-attr="alt:avatar_alt">
+    </section>
+
+    <section id="education" class="reveal" data-section="education" aria-labelledby="edu-h">
+      <h2 id="edu-h" data-i18n="edu_title">Education</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3 data-i18n="edu_kbtu_name">Kazakh-British Technical University (KBTU)</h3>
+          <p data-i18n="edu_kbtu_major">Major: Computer Systems and Software</p>
+          <p data-i18n="edu_kbtu_year">Entered in 2024, now in the 3rd year.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="edu_lyc_name">Lyceum No. 134</h3>
+          <p data-i18n="edu_lyc_track">Track: Mathematics - Physics - Informatics</p>
+          <p data-i18n="edu_lyc_honours">Graduated with honours.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="subjects" class="reveal" data-section="subjects" aria-labelledby="sub-h">
+      <h2 id="sub-h" data-i18n="sub_title">Subjects</h2>
+      <p data-i18n="sub_intro">Courses I am taking this semester (Fall 2026):</p>
+      <div class="grid three">
+        <article class="card"><h3 data-i18n="sub_arch">Computer Architecture</h3><p data-i18n="sub_arch_d">How processors, memory and instructions work at a low level.</p></article>
+        <article class="card"><h3 data-i18n="sub_se">Software Engineering (AI-Driven)</h3><p data-i18n="sub_se_d">Requirements, design, testing and deployment with AI coding assistants. This website is a project for this course.</p></article>
+        <article class="card"><h3 data-i18n="sub_os">Open Source</h3><p data-i18n="sub_os_d">Working with a team in an open repository. Our project is maptA.</p></article>
+        <article class="card"><h3 data-i18n="sub_de">Differential Equations</h3><p data-i18n="sub_de_d">Describing change with equations and solving them.</p></article>
+        <article class="card"><h3 data-i18n="sub_ee">Theoretical Foundations of Electrical Engineering</h3><p data-i18n="sub_ee_d">Electric circuits, currents and how to analyse them.</p></article>
+        <article class="card"><h3 data-i18n="sub_ph">Philosophy</h3><p data-i18n="sub_ph_d">Basic questions about knowledge, values and society.</p></article>
+      </div>
+    </section>
+
+    <section id="activities" class="reveal" data-section="activities" aria-labelledby="act-h">
+      <h2 id="act-h" data-i18n="act_title">Activities</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3 data-i18n="act_sport">Sport</h3>
+          <ul>
+            <li data-i18n="act_sport_1">Table tennis, running and the gym are part of my week.</li>
+            <li data-i18n="act_sport_2">I am a fan of FC Kairat.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="act_ach">Achievements</h3>
+          <ul>
+            <li data-i18n="act_ach_1">City history olympiad: 3rd place in the city, 1st place in the district.</li>
+            <li data-i18n="act_ach_2">Decentrathon 6.0 hackathon (October 2026): took part in the Support Copilot case.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal" data-section="projects" aria-labelledby="proj-h">
+      <h2 id="proj-h" data-i18n="proj_title">Projects</h2>
+      <p data-i18n="proj_intro">I like building software that makes processes easier.</p>
+      <div class="grid two">
+        <article class="card"><h3 data-i18n="proj_tt">TikTok stats bot</h3><p data-i18n="proj_tt_d">A Telegram bot that collects statistics of a friend's TikTok channel, so nobody has to copy numbers by hand.</p></article>
+        <article class="card"><h3 data-i18n="proj_tennis">Table tennis match stats</h3><p data-i18n="proj_tennis_d">A plain HTML page for recording statistics during a table tennis match.</p></article>
+        <article class="card"><h3 data-i18n="proj_mapta">maptA</h3><p data-i18n="proj_mapta_d">A goal-tree app. A team project in the Open Source course.</p></article>
+        <article class="card">
+          <h3 data-i18n="proj_site">This website</h3>
+          <p data-i18n="proj_site_d">Built with an AI coding assistant, in three languages. The source code is on GitHub.</p>
+          <!-- TODO: replace with the real repository URL -->
+          <p><a href="https://github.com/" target="_blank" rel="noopener noreferrer" data-i18n="proj_site_link">Repository on GitHub</a></p>
+        </article>
+      </div>
+      <p class="note" data-i18n="proj_note">I add links only when a project is safe to publish.</p>
+    </section>
+
+    <section id="plans" class="reveal" data-section="plans" aria-labelledby="plans-h">
+      <h2 id="plans-h" data-i18n="plans_title">Plans</h2>
+      <p data-i18n="plans_text">I want to bring information systems and software into business processes: better accountability, statistics collection, better management and simpler work, in other words higher labour productivity.</p>
+    </section>
+
+    <section id="contact" class="reveal" data-section="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" data-i18n="contact_title">Contact</h2>
+      <p data-i18n="contact_text">You can write to me about study or work:</p>
+      <ul class="contact-list">
+        <li><span data-i18n="contact_email">Email</span>: <a href="mailto:k_tukubayev@kbtu.kz">k_tukubayev@kbtu.kz</a></li>
+        <!-- TODO: replace with the real GitHub profile URL -->
+        <li><span data-i18n="contact_github">GitHub</span>: <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a></li>
+      </ul>
+    </section>
+
+    <section id="privacy" class="reveal" data-section="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h" data-i18n="privacy_title">Privacy</h2>
+      <p data-i18n="privacy_text">This site has no cookies, analytics or trackers. It only saves your language choice in your browser (localStorage). I do not publish my phone number, address, grades or documents. The texts were written with the help of AI and checked by me.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-i18n="footer_copy">© 2026 Tukubayev Kudaibergen</span> · <a href="#privacy" data-i18n="footer_privacy">Privacy</a></p>
+  </footer>
+</body>
+</html>
