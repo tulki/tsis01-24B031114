@@ -1,0 +1,131 @@
+{
+  "url": "http://localhost:8765/",
+  "results": [
+    {
+      "test_id": "T-01",
+      "ac_id": "AC-01",
+      "category": "language",
+      "result": "PASS",
+      "detail": "html lang=ru, untranslated keys=[], aria-pressed=true, title='Тукубаев Кудайберген - личный сайт'"
+    },
+    {
+      "test_id": "T-02",
+      "ac_id": "AC-02",
+      "category": "language",
+      "result": "PASS",
+      "detail": "html lang=kk, untranslated keys=[], aria-pressed=true, title='Құдайберген Тукубаев - жеке сайт'"
+    },
+    {
+      "test_id": "T-03",
+      "ac_id": "AC-03",
+      "category": "language",
+      "result": "PASS",
+      "detail": "html lang=en, untranslated keys=[], aria-pressed=true, title='Tukubayev Kudaibergen - personal website'"
+    },
+    {
+      "test_id": "T-04",
+      "ac_id": "AC-04",
+      "category": "language",
+      "result": "PASS",
+      "detail": "after reload html lang=kk"
+    },
+    {
+      "test_id": "T-05",
+      "ac_id": "AC-05",
+      "category": "navigation",
+      "result": "PASS",
+      "detail": "hash=#education, in viewport=True"
+    },
+    {
+      "test_id": "T-06",
+      "ac_id": "AC-06",
+      "category": "responsive",
+      "result": "PASS",
+      "detail": "horizontal overflow px={'kk': 0, 'ru': 0, 'en': 0}, lang buttons in view after scroll=True"
+    },
+    {
+      "test_id": "T-07",
+      "ac_id": "AC-07",
+      "category": "links",
+      "result": "PASS",
+      "detail": "mailto href=mailto:k_tukubayev@kbtu.kz"
+    },
+    {
+      "test_id": "T-08",
+      "ac_id": "AC-08",
+      "category": "links",
+      "result": "PASS",
+      "detail": "href=https://github.com/tulki, target=_blank, rel=noopener noreferrer"
+    },
+    {
+      "test_id": "T-09",
+      "ac_id": "AC-09",
+      "category": "content",
+      "result": "PASS",
+      "detail": "cards=4, complete=True, links=['https://github.com/tulki/tsis01-24B031114']"
+    },
+    {
+      "test_id": "T-10",
+      "ac_id": "AC-10",
+      "category": "privacy",
+      "result": "PASS",
+      "detail": "languages missing cookie/localStorage words: []"
+    },
+    {
+      "test_id": "T-11",
+      "ac_id": "AC-11",
+      "category": "accessibility",
+      "result": "PASS",
+      "detail": "focused={'cls': 'skip-link', 'href': '#main', 'top': 8, 'h': 41.59375, 'outline': 'solid'}"
+    },
+    {
+      "test_id": "T-12",
+      "ac_id": "AC-12",
+      "category": "accessibility",
+      "result": "PASS",
+      "detail": "images=1, without alt=[]"
+    },
+    {
+      "test_id": "T-13",
+      "ac_id": "",
+      "category": "security",
+      "result": "PASS",
+      "detail": "insecure references=[]"
+    },
+    {
+      "test_id": "T-14",
+      "ac_id": "",
+      "category": "metadata",
+      "result": "PASS",
+      "detail": "{'charset': 'utf-8', 'viewport': 'width=device-width, initial-scale=1', 'title': 'Tukubayev Kudaibergen - personal website', 'docCharset': 'UTF-8'}"
+    },
+    {
+      "test_id": "T-15",
+      "ac_id": "",
+      "category": "structure",
+      "result": "PASS",
+      "detail": "present=['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy'], missing=[]"
+    },
+    {
+      "test_id": "T-16",
+      "ac_id": "",
+      "category": "links",
+      "result": "PASS",
+      "detail": "checked=17, broken=[]"
+    },
+    {
+      "test_id": "T-17",
+      "ac_id": "",
+      "category": "error handling",
+      "result": "PASS",
+      "detail": "console errors=[]"
+    },
+    {
+      "test_id": "T-18",
+      "ac_id": "",
+      "category": "security",
+      "result": "PASS",
+      "detail": "meta CSP='default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'', header CSP=''"
+    }
+  ]
+}

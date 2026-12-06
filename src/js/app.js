@@ -2,26 +2,27 @@
   "use strict";
 
   var LANGS = ["kk", "ru", "en"];
-  var DEFAULT_LANG = "en";
   var STORAGE_KEY = "lang";
   var dict = window.I18N || {};
 
-  function readSaved() {
-    try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  function isLang(value) {
+    return LANGS.indexOf(value) !== -1;
   }
 
-  function save(lang) {
-    try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage blocked: ignore */ }
-  }
+  // localStorage can throw (private mode, blocked storage), so every access is guarded.
+  var storage = {
+    get: function () { try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; } },
+    set: function (v) { try { localStorage.setItem(STORAGE_KEY, v); } catch (e) { /* ignore */ } }
+  };
 
+  // Order: ?lang= in the URL, saved choice, browser language, English.
   function pickLang() {
-    var fromUrl = new URLSearchParams(window.location.search).get("lang");
-    if (LANGS.indexOf(fromUrl) !== -1) return fromUrl;
-    var saved = readSaved();
-    if (LANGS.indexOf(saved) !== -1) return saved;
-    var browser = (navigator.language || "").slice(0, 2).toLowerCase();
-    if (LANGS.indexOf(browser) !== -1) return browser;
-    return DEFAULT_LANG;
+    var candidates = [
+      new URLSearchParams(location.search).get("lang"),
+      storage.get(),
+      (navigator.language || "").slice(0, 2).toLowerCase()
+    ];
+    return candidates.filter(isLang)[0] || "en";
   }
 
   function applyLang(lang) {
@@ -29,55 +30,50 @@
     if (!texts) return;
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (texts[key] !== undefined) el.textContent = texts[key];
+      var text = texts[el.dataset.i18n];
+      if (text !== undefined) el.textContent = text;
     });
 
-    // data-i18n-attr="alt:avatar_alt;aria-label:nav_label"
+    // data-i18n-attr="attribute:key;attribute:key"
     document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
-      el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
-        var parts = pair.split(":");
-        if (parts.length === 2 && texts[parts[1]] !== undefined) {
-          el.setAttribute(parts[0].trim(), texts[parts[1].trim()]);
-        }
+      el.dataset.i18nAttr.split(";").forEach(function (pair) {
+        var parts = pair.split(":").map(function (s) { return s.trim(); });
+        if (texts[parts[1]] !== undefined) el.setAttribute(parts[0], texts[parts[1]]);
       });
     });
 
     document.documentElement.lang = lang;
     document.title = texts.meta_title;
-    var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", texts.meta_description);
+    document.querySelector('meta[name="description"]').setAttribute("content", texts.meta_description);
 
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
   }
 
   function setupReveal() {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) return;
-    var sections = document.querySelectorAll(".reveal");
     document.documentElement.classList.add("js-reveal");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
       });
     }, { threshold: 0.1 });
-    sections.forEach(function (s) { io.observe(s); });
+    document.querySelectorAll(".reveal").forEach(function (s) { io.observe(s); });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     applyLang(pickLang());
 
-    document.querySelectorAll("[data-lang]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var lang = btn.getAttribute("data-lang");
-        applyLang(lang);
-        save(lang);
-      });
+    // One listener for the whole switcher instead of one per button.
+    document.querySelector(".lang-switch").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-lang]");
+      if (!btn) return;
+      applyLang(btn.dataset.lang);
+      storage.set(btn.dataset.lang);
     });
 
     setupReveal();
