@@ -29,7 +29,7 @@ img { max-width: 100%; height: auto; }
 a { color: var(--accent); }
 a:hover { color: var(--accent-dark); }
 
-:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #9a5b00; outline-offset: 2px; }
 
 .skip-link {
   position: absolute;
@@ -106,7 +106,7 @@ a:hover { color: var(--accent-dark); }
   flex-wrap: wrap;
   gap: 4px 16px;
 }
-.main-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+.main-nav a { display: inline-block; padding: 4px 0; color: var(--muted); text-decoration: none; font-weight: 500; }
 .main-nav a:hover { color: var(--accent); }
 
 /* Content */
@@ -173,6 +173,14 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
   .intro { flex-direction: column-reverse; align-items: flex-start; padding-top: 32px; }
   .avatar { width: 110px; height: 110px; }
   .main-nav { order: 3; width: 100%; }
-  .main-nav ul { gap: 2px 14px; font-size: 0.95rem; }
+  /* one swipeable row instead of 3-4 wrapped rows, keeps the sticky header short */
+  .main-nav ul { flex-wrap: nowrap; overflow-x: auto; gap: 16px; font-size: 0.95rem; white-space: nowrap; scrollbar-width: none; }
   section { padding-top: 36px; }
+  html { scroll-padding-top: 130px; }
+}
+
+/* F-09: print everything even if it was never scrolled into view */
+@media print {
+  .js-reveal .reveal { opacity: 1; transform: none; }
+  .site-header { position: static; }
 }

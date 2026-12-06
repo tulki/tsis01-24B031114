@@ -74,6 +74,12 @@
       if (!btn) return;
       applyLang(btn.dataset.lang);
       storage.set(btn.dataset.lang);
+      // F-03: keep a shared ?lang= link from overriding the new choice on reload
+      var url = new URL(location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", btn.dataset.lang);
+        history.replaceState(null, "", url);
+      }
     });
 
     setupReveal();

@@ -192,6 +192,20 @@ async def main(url, json_out, shots):
         header_csp = resp.headers.get("content-security-policy", "") if resp else ""
         record("T-18", "", "security", bool(csp or header_csp), f"meta CSP='{csp}', header CSP='{header_csp}'")
 
+        # T-19 a shared ?lang= link does not override a later choice (review finding F-03)
+        lp = await ctx.new_page()
+        base = url.split("?")[0]
+        await lp.goto(base + "?lang=ru", wait_until="networkidle")
+        await lp.click('[data-testid="lang-kk"]')
+        await lp.reload(wait_until="networkidle")
+        got = await lp.evaluate("document.documentElement.lang")
+        record("T-19", "AC-04", "language", got == "kk", f"opened ?lang=ru, clicked KK, reloaded: html lang={got}, url={lp.url}")
+
+        # T-20 menu links to every section (FR-11); intro is reached by the name link
+        nav = await page.evaluate("""() => [...document.querySelectorAll('header a[href^="#"]')].map(a => a.getAttribute('href').slice(1))""")
+        missing = [s for s in SECTIONS if s not in nav]
+        record("T-20", "", "navigation", not missing, f"header links={nav}, sections without a link={missing}")
+
         await browser.close()
 
     results.sort(key=lambda r: r["test_id"])
