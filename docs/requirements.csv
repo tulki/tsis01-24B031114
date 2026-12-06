@@ -1,1 +1,40 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch the language between Kazakh Russian and English on every main page,high,1
+FR-02,FR,,The site remembers the chosen language between visits,medium,2
+FR-03,FR,,Home section shows my name and a short introduction,high,1
+FR-04,FR,,Education section shows KBTU my major year of entry and my previous lyceum,high,1
+FR-05,FR,,Subjects section shows a selected learning portfolio with accurate descriptions,high,1
+FR-06,FR,,Activities section shows hobbies achievements and extracurricular activities,high,1
+FR-07,FR,,Projects section shows my projects with links only when they are safe to publish,high,2
+FR-08,FR,,Plans section shows my future study and career plans,medium,2
+FR-09,FR,,Contact section gives a university email and a GitHub link without a phone number or address,high,1
+FR-10,FR,,Privacy section states what data the site stores and that there are no trackers,high,1
+FR-11,FR,,Navigation menu links to every section from the top of the page,high,1
+NFR-01,NFR,,Responsiveness: no horizontal scrolling at 375 px and readable layout on desktop and mobile,high,1
+NFR-02,NFR,,Accessibility: semantic landmarks skip link visible keyboard focus alt text on every image and correct html lang,high,1
+NFR-03,NFR,,Privacy: no phone number home address grades documents private photos or third-party trackers,high,1
+NFR-04,NFR,,Security: HTTPS only no http assets no secrets in the repository and a restrictive Content-Security-Policy,high,2
+NFR-05,NFR,,Performance: no external requests and total page weight under 200 KB,medium,2
+NFR-06,NFR,,Maintainability: all texts live in one translation file separate from HTML and CSS and conventions are written in AGENTS.md,medium,2
+NFR-07,NFR,,UTF-8 encoding so Kazakh and Cyrillic letters display correctly,high,1
+NFR-08,NFR,,Usability: language buttons always visible in the header and one click to switch,medium,1
+US-01,US,FR-01,As a visitor I want to read the site in Russian Kazakh or English so that I understand it in my own language,high,1
+AC-01,AC,US-01,"Given the home page, When I click RU, Then all visible text is Russian and html lang is ru",high,1
+AC-02,AC,US-01,"Given the home page, When I click KK, Then all visible text is Kazakh and html lang is kk",high,1
+AC-03,AC,US-01,"Given the page in Russian, When I click EN, Then all visible text is English and html lang is en",high,1
+US-02,US,FR-02,As a returning visitor I want the site to remember my language so that I do not choose it again,medium,2
+AC-04,AC,US-02,"Given I chose KK, When I reload the page, Then it opens in Kazakh",medium,2
+US-03,US,FR-04,As a recruiter I want to find my education quickly so that I can see where I study,high,1
+AC-05,AC,US-03,"Given the home page, When I click Education in the menu, Then the page scrolls to the education section with KBTU, the major and the lyceum",high,1
+US-04,US,NFR-01,As a phone user I want the site to fit my screen so that I can read it without zooming,high,1
+AC-06,AC,US-04,"Given a 375 px wide screen, When I scroll the whole page, Then there is no horizontal scrolling and the language buttons stay visible",high,1
+US-05,US,FR-09,As a visitor I want to contact Kudaibergen so that I can write to him about study or work,high,1
+AC-07,AC,US-05,"Given the contact section, When I click the email link, Then a mailto link to k_tukubayev@kbtu.kz opens",high,1
+AC-08,AC,US-05,"Given the contact section, When I click GitHub, Then my GitHub profile opens over HTTPS in a new tab",high,1
+US-06,US,FR-07,As a visitor I want to see my projects so that I can judge my skills,high,2
+AC-09,AC,US-06,"Given the projects section, When I read it, Then every project has a title, a description and only HTTPS links",high,2
+US-07,US,FR-10,As a privacy-aware visitor I want to know what the site stores so that I can trust it,high,1
+AC-10,AC,US-07,"Given the privacy section, When I read it, Then it says the site has no cookies or trackers and only stores the language choice in the browser",high,1
+US-08,US,NFR-02,As a keyboard or screen reader user I want to move through the site without a mouse so that I can use it fully,high,1
+AC-11,AC,US-08,"Given the home page, When I press Tab once, Then a visible Skip to content link gets focus",high,1
+AC-12,AC,US-08,"Given any page, When the images are checked, Then every image has non-empty alt text",high,1
