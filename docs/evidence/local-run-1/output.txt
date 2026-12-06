@@ -1,0 +1,20 @@
+T-01  AC-01  language        PASS  html lang=ru, untranslated keys=[], aria-pressed=true, title='Тукубаев Кудайберген - личный сайт'
+T-02  AC-02  language        PASS  html lang=kk, untranslated keys=[], aria-pressed=true, title='Құдайберген Тукубаев - жеке сайт'
+T-03  AC-03  language        PASS  html lang=en, untranslated keys=[], aria-pressed=true, title='Tukubayev Kudaibergen - personal website'
+T-04  AC-04  language        PASS  after reload html lang=kk
+T-05  AC-05  navigation      PASS  hash=#education, in viewport=True
+T-06  AC-06  responsive      PASS  horizontal overflow px={'kk': 0, 'ru': 0, 'en': 0}, lang buttons in view after scroll=True
+T-07  AC-07  links           PASS  mailto href=mailto:k_tukubayev@kbtu.kz
+T-08  AC-08  links           PASS  href=https://github.com/tulki, target=_blank, rel=noopener noreferrer
+T-09  AC-09  content         PASS  cards=4, complete=True, links=['https://github.com/tulki/tsis01-24B031114']
+T-10  AC-10  privacy         PASS  languages missing cookie/localStorage words: []
+T-11  AC-11  accessibility   PASS  focused={'cls': 'skip-link', 'href': '#main', 'top': 8, 'h': 41.59375, 'outline': 'solid'}
+T-12  AC-12  accessibility   PASS  images=1, without alt=[]
+T-13         security        PASS  insecure references=[]
+T-14         metadata        PASS  {'charset': 'utf-8', 'viewport': 'width=device-width, initial-scale=1', 'title': 'Tukubayev Kudaibergen - personal website', 'docCharset': 'UTF-8'}
+T-15         structure       PASS  present=['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy'], missing=[]
+T-16         links           PASS  checked=17, broken=[]
+T-17         error handling  PASS  console errors=[]
+T-18         security        FAIL  meta CSP='', header CSP=''
+
+17/18 passed against http://localhost:8765/
